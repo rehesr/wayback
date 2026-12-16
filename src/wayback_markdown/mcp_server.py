@@ -215,3 +215,14 @@ def serve_stdio() -> int:
     """Run the stdio MCP server until the client disconnects."""
     server.run(transport="stdio")
     return 0
+
+def serve_http() -> int:
+    """Run the MCP server over HTTP for Render."""
+    import os
+    port = int(os.environ.get("PORT", "10000"))
+    server.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=port,
+    )
+    return 0
